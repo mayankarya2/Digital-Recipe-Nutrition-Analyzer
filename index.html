@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Nutrition Recipe Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Digital Nutrition Recipe Analyzer</h1>
+    <p>List what goes into your dish. Get an approximate Nutrition Facts label for the whole recipe and for one serving.</p>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: recipe builder -->
+    <section class="panel" aria-labelledby="builder-h">
+      <h2 id="builder-h">Your recipe</h2>
+
+      <div class="row two">
+        <label>Recipe name
+          <input id="recipeName" type="text" placeholder="e.g. Veg Pulao">
+        </label>
+        <label>Servings
+          <input id="servings" type="number" min="1" value="2">
+        </label>
+      </div>
+
+      <h3>Ingredients</h3>
+      <div id="rows"></div>
+      <datalist id="foodList"></datalist>
+
+      <div class="actions">
+        <button class="btn ghost" id="addRow" type="button">Add ingredient</button>
+        <button class="btn ghost" id="togglePaste" type="button">Paste a list instead</button>
+      </div>
+
+      <div id="pasteBox" hidden>
+        <label>One ingredient per line
+          <textarea id="pasteText" rows="6" placeholder="2 cups rice&#10;1 onion&#10;3 tbsp oil&#10;200 g paneer&#10;1/2 tsp salt"></textarea>
+        </label>
+        <button class="btn ghost" id="parsePaste" type="button">Fill the ingredient rows</button>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <div class="actions">
+        <button class="btn primary" id="analyze" type="button">Calculate nutrition</button>
+        <button class="btn ghost" id="save" type="button" disabled>Save recipe</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: results -->
+    <section class="panel results" aria-live="polite">
+      <div id="empty" class="empty">
+        <h2>Nutrition Facts</h2>
+        <p>Add ingredients and choose <b>Calculate nutrition</b>. Your label appears here.</p>
+      </div>
+      <div id="output" hidden></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM: library and saved recipes -->
+  <section class="lower">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="library" class="tab on">Food library</button>
+      <button role="tab" aria-selected="false" data-tab="saved" class="tab">Saved recipes</button>
+    </div>
+
+    <div id="tab-library" class="tabpanel">
+      <input id="foodSearch" type="search" placeholder="Search foods: paneer, dal, fruits, dairy ...">
+      <div class="library">
+        <div id="foodGrid" class="grid"></div>
+        <aside id="foodDetail" class="detail"><p class="muted">Select a food to see its information.</p></aside>
+      </div>
+    </div>
+
+    <div id="tab-saved" class="tabpanel" hidden>
+      <div id="savedList"></div>
+    </div>
+  </section>
+
+  <footer>Values are approximate and based on typical per-100 g figures. They are for learning and general guidance, not medical advice.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

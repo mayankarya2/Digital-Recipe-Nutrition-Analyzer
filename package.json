@@ -1,0 +1,13 @@
+{
+  "name": "digital-nutrition-recipe-analyzer",
+  "version": "1.0.0",
+  "description": "Enter recipe ingredients, get approximate nutrition values and food information.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
